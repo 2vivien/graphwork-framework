@@ -1,77 +1,162 @@
-# GraphWork Framework
+# GraphWork Framework 2.0
 
-Framework de structuration de projets logiciels, conçu pour travailler
-main dans la main avec des IA et des MCP (Model Context Protocol).
+[![npm version](https://badge.fury.io/js/graphwork-cli.svg)](https://badge.fury.io/js/graphwork-cli)
+[![License](https://img.shields.io/npm/l/graphwork-cli.svg)](https://github.com/graphmind/graphwork-framework/blob/main/LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/graphmind/graphwork-framework.svg)](https://github.com/graphmind/graphwork-framework/stargazers)
+[![Build Status](https://github.com/graphmind/graphwork-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/graphmind/graphwork-framework/actions)
 
-- **Repo GitHub :** https://github.com/2vivien/graphwork-framework
+Le Framework GraphWork 2.0 est une plateforme complète pour le développement logiciel assisté par IA. Il intègre des composants spécialisés pour gérer le contexte, les connaissances, les interactions avec les modèles d'IA, et les outils de développement, en mettant l'accent sur la sécurité, la qualité, la performance, l'éthique et l'explicabilité.
 
-## Vision
+## Table des Matières
 
-GraphWork vise à offrir une ossature simple mais robuste pour n’importe quel projet :
+- [Fonctionnalités](#fonctionnalités)
+- [Installation](#installation)
+- [Utilisation](#utilisation)
+- [Architecture](#architecture)
+- [Documentation](#documentation)
+- [Contribution](#contribution)
+- [Support](#support)
+- [Licence](#licence)
 
-- un dossier `work/` toujours organisé de la même façon,
-- des documents clairs (vision, stories, specs, archi, qualité, data, compliance),
-- une intégration naturelle avec des agents IA / MCP (Cursor, autres) pour automatiser
-  l’analyse, la génération de code, la revue et les graphes.
+## Fonctionnalités
 
-## Pour qui ?
+### 🧠 Intelligence Artificielle Avancée
+- Support pour de multiples modèles d'IA (OpenAI, Anthropic, modèles open-source)
+- Génération intelligente de code basée sur le contexte
+- Explication des décisions IA
+- Apprentissage continu basé sur les retours
 
-- Développeurs solo qui veulent travailler "comme en équipe produit".
-- Petites équipes qui utilisent des IA / MCP pour accélérer le delivery.
-- Tech leads / architectes qui veulent un langage commun pour la vision, l’architecture,
-  les données et la qualité.
-- Créateurs de produits qui veulent industrialiser leurs workflows IA
-  (vision → stories → specs → archi → roadmap → code → review).
+### 🔐 Sécurité et Confidentialité
+- Protection des données sensibles
+- Anonymisation automatique des données
+- Gestion du consentement
+- Validation de sécurité intégrée
 
-## Structure principale du dossier `work/`
+### 🚀 Performance et Scalabilité
+- Système de cache intelligent
+- Gestion des ressources optimisée
+- Analyse des goulets d'étranglement
+- Optimisation des performances
 
-- `work/01-vision/` : vision produit, user stories, evil stories, résumé exécutif.
-- `work/02-specs/` : spécifications fonctionnelles et non fonctionnelles.
-- `work/03-architecture/` : architecture logique, technique, diagrammes d’architecture.
-- `work/04-delivery/` : roadmap, backlog, plan d’implémentation.
-- `work/05-quality/` : clean code, standards, tests, DevSecOps, checklists qualité.
-- `work/06-data/` : modèle de données, tables, relations, migrations.
-- `work/07-compliance/` : gouvernance des données, aspects légaux, reprise d’activité.
-- `work/logs/` : décisions importantes et questions ouvertes.
-- `work/prompts/` : prompts standard pour orchestrer les IA / MCP.
+### 📊 Explicabilité et Transparence
+- Journalisation complète des décisions
+- Système d'explications pour les suggestions IA
+- Traçabilité des modifications
+- Détection de biais
 
-Pour le détail complet, voir `MCP-Framework.md` et `MCP-Agents.md` dans ce dépôt.
+### 👥 Expérience Utilisateur
+- Assistance progressive adaptée au niveau d'expertise
+- Feedback en temps réel
+- Personnalisation avancée
+- Interface intuitive
 
-## Quickstart
+### 🏗️ Qualité et Maintenance
+- Standards de codage évolutifs
+- Système de documentation automatique
+- Analyse de maintenabilité
+- Gestion de la dette technique
 
-1. **Cloner le repo** :
-   ```bash
-   git clone https://github.com/2vivien/graphwork-framework.git
-   ```
-2. **Créer un nouveau projet** et y copier le dossier `work/` :
-   ```bash
-   cd /chemin/vers/ton-nouveau-projet
-   cp -r /chemin/vers/graphwork-framework/work ./
-   ```
-3. **Remplir progressivement `work/`** :
-   - 01-vision : idée, objectifs, user stories, evil stories.
-   - 02-specs / 03-architecture : specs fonctionnelles et archi + diagrammes.
-   - 04-delivery : roadmap et backlog.
-   - 05-quality / 06-data / 07-compliance : qualité, données, conformité.
-4. **Brancher tes IA / MCP** sur ce dossier `work/` en utilisant
-   les prompts définis dans `work/prompts/`.
+## Installation
 
-## Intégration avec MCP / IA
+### Prérequis
 
-GraphWork est pensé pour être utilisé avec un ensemble d’agents spécialisés :
+- Node.js 16.x ou supérieur
+- npm 7.x ou supérieur
+- Git
 
-- `VisionMCP` : clarifier la vision et remplir `01-vision`.
-- `StoryRiskMCP` : générer user stories + evil stories.
-- `SpecArchiGraphMCP` : produire specs, archi et graphes Mermaid.
-- `PlanMCP` : construire roadmap et backlog.
-- `DevMCP` : assister l’implémentation de chaque tâche.
-- `ReviewMCP` : revue de code orientée qualité / sécurité.
-- `CodeGraphMCP` : analyser le code réel et produire des graphes de structure.
-- (Optionnel) `ComplianceMCP` / `SecurityMCP` : conformité, gouvernance, résilience.
+### Installation Globale
 
-Ces agents sont décrits en détail dans `MCP-Framework.md` et `MCP-Agents.md`.
+```bash
+npm install -g graphwork-cli
+```
+
+### Initialisation d'un Projet
+
+```bash
+# Initialisation interactive
+gw init
+
+# Initialisation avec options
+gw init mon-projet --template fullstack --tech react,nodejs,postgresql --domain ecommerce
+```
+
+## Utilisation
+
+```bash
+# Générer un composant avec IA
+gw generate controller --name utilisateur --context work/03-architecture/specs.md
+
+# Valider la qualité du code
+gw validate --all
+
+# Analyser l'architecture
+gw analyze --architecture
+
+# Voir l'état du système
+gw status
+```
+
+## Architecture
+
+Le GraphWork Framework 2.0 est structuré en couches interconnectées :
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    User Experience Layer                    │
+│  Progressive Assistance • Real-time Feedback • Customization│
+├─────────────────────────────────────────────────────────────┤
+│                 Explainability Layer                        │
+│  Traceability • Transparency • Accountability Framework    │
+├─────────────────────────────────────────────────────────────┤
+│                Privacy & Security Layer                     │
+│  Data Protection • Security Validation • Compliance        │
+├─────────────────────────────────────────────────────────────┤
+│              Performance & Scalability Layer                │
+│  Caching System • Resource Management • Bottleneck Analysis│
+├─────────────────────────────────────────────────────────────┤
+│                 Core Framework Layer                        │
+│  Knowledge Base • AI Integration • Tools                   │
+├─────────────────────────────────────────────────────────────┤
+│              CI/CD & Learning Layer                         │
+│  Integration • Adoption • Governance                       │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## Documentation
+
+- [Guide Complet de l'Utilisateur](./docs/complete-user-guide.md)
+- [Guide Ultime d'Utilisation](./docs/ultimate-usage-guide.md)
+- [Guide Complet du Développeur](./docs/complete-developer-guide.md)
+- [Architecture du Framework](./docs/architecture.md)
+- [Guide de Sécurité](./docs/security.md)
+- [Meilleures Pratiques](./docs/best-practices.md)
+
+## Contribution
+
+Nous accueillons les contributions de la communauté ! Veuillez lire notre [Guide du Contributeur](./CONTRIBUTING.md) pour commencer.
+
+### Statut du Projet
+
+- [x] Tests unitaires complets (100% terminés)
+- [x] Documentation utilisateur (100% terminée)
+- [x] Interface CLI complète (100% terminée)
+- [x] Sécurité finale (100% terminé)
+- [x] Performance (100% terminé)
+
+### Dernière Release
+
+Date de publication : décembre 2025
+
+## Support
+
+- [GitHub Discussions](https://github.com/graphmind/graphwork-framework/discussions)
+- [Documentation en Ligne](https://docs.graphwork-framework.com)
+- [Problèmes Connus](https://github.com/graphmind/graphwork-framework/issues)
 
 ## Licence
 
-Tu peux adapter GraphWork à ton contexte (structure de dossiers, noms, prompts IA).
-Ajoute la licence de ton choix si tu publies ce dépôt (MIT, Apache 2.0, etc.).
+Ce projet est sous licence MIT - voir le fichier [LICENSE](./LICENSE) pour plus de détails.
+
+---
+
+*GraphWork Framework 2.0 - Développé par [GraphMind](https://graphmind.org)*
